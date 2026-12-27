@@ -15,6 +15,12 @@ Each input is one pre-segmented beat with 187 ordered signal values. The project
 
 [![Dashboard preview showing model comparisons and the MIT-BIH confusion matrix](assets/dashboard.png)](https://rajchavan00.github.io/ECG-Heartbeat-Classification/)
 
+### Test a heartbeat in your browser
+
+Open the [live model tester](https://rajchavan00.github.io/ECG-Heartbeat-Classification/#playground). Choose MIT-BIH or PTB, select **1D CNN** or **Logistic regression**, then pick a synthetic practice waveform. The waveform shows the 187 input samples. The bars show the fitted model’s class scores. Switch models on the same beat to compare their decisions. **Paste a beat** accepts one unlabelled, preprocessed 187-value row. The browser processes the values locally.
+
+The four practice waveforms are mathematical shapes with no clinical labels. To serve the interactive tester locally, run `python -m http.server 8000 --directory docs` from the repository root and open `http://localhost:8000`. After retraining, run `python export_demo.py` to refresh the browser weights and examples.
+
 **Try this in the dashboard.** Select MIT-BIH, choose **Tuned model**, and click **Show row %**. Read across the F row. The model recognised 77.78% of fusion beats despite 98.64% overall accuracy. Switch to **CNN** to see which errors changed.
 
 ## One beat from input to prediction

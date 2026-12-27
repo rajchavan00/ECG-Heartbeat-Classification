@@ -23,12 +23,21 @@ svg.plot{display:block;width:100%;max-height:250px}details{margin-top:12px}summa
 footer{padding:4px 0 25px;color:#50657b;font-size:13px}a{color:#096c75}.brand svg{width:42px;height:25px}#mode{font-size:13px;border:1px solid #d2dfe7;padding:6px 10px}
 @media(max-width:920px){.row{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.hero{gap:20px}}
 @media(max-width:550px){.row,.kpis{gap:9px}.stat,section{padding:13px}.bar{display:none}.tabs button{padding:7px 10px;font-size:14px}td,th{padding:8px 5px}body{font-size:14px}.stat small{font-size:12px}nav{gap:5px}.brand{gap:5px}.label{font-size:10px}.hero{padding:18px 0}#controls{gap:6px}nav b{font-size:14px}.matrix td{font-size:12px}#controls label{flex-wrap:wrap}}
-</style></head>
+.liveInputs,.liveBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}.liveInputs label{font-weight:600}.liveInputs button{background:#095c59;color:white}.liveCharts{display:grid;grid-template-columns:3fr 2fr;gap:24px}.liveBar{display:grid;grid-template-columns:65px 1fr 62px;margin:4px 0}.liveBar progress{width:100%;accent-color:#087d76}.liveCharts svg{display:block;width:100%}@media(max-width:650px){.liveCharts{grid-template-columns:1fr;gap:0}}[hidden]{display:none!important}</style></head>
 <body>
 <header><div class="wrap"><nav><div class="brand"><svg viewBox="0 0 46 27" aria-hidden="true"><path d="M1 14H11L15 9 20 24 25 3 30 18 34 14H45" fill="none" stroke="#89efd1" stroke-width="2.4" stroke-linejoin="round"/></svg><b>ECG Benchmark</b></div><a href="https://github.com/rajchavan00/ECG-Heartbeat-Classification">Raj Chavan · GitHub ↗</a></nav>
 <div class="flex hero"><div><h1>Heartbeat classification</h1><p id="subtitle"></p></div>
 <div class="tabs"><button id="mit">MIT-BIH · 5 classes</button><button id="ptb">PTB · 2 classes</button></div></div></div></header>
 <main>
+<section id="playground">
+<h2>Test a heartbeat</h2>
+<p class="sub">Choose a synthetic practice waveform or paste a preprocessed segment. Predictions run on your device. Scores are for learning and are uncalibrated.</p>
+<div class="liveInputs"><label>Model <select id="liveModel"><option value="cnn">1D CNN</option><option value="linear">Logistic regression</option></select></label>
+<label>Waveform <select id="beat"></select></label><button id="rerun">Run prediction</button></div>
+<label id="pasteBox" hidden>187 amplitudes, separated by commas or spaces<textarea id="samples" rows="3" style="display:block;width:100%"></textarea></label>
+<p class="hint" id="prediction" role="status">Loading prediction…</p>
+<div class="liveCharts"><div><h3>Signal amplitude</h3><div id="wave"></div></div><div><h3>Class scores</h3><div id="scores"></div></div></div>
+</section>
 <div class="flex" id="controls"><label>Inspect model <select id="model"></select></label><span class="sub" id="splits"></span></div>
 <div class="kpis" id="cards" aria-live="polite"></div>
 <div class="row">
@@ -46,7 +55,7 @@ footer{padding:4px 0 25px;color:#50657b;font-size:13px}a{color:#096c75}.brand sv
 <details><summary>Blend weights and class multipliers</summary><pre id="blend"></pre></details>
 <details><summary>Data checks and evaluation limits</summary><p class="note" id="audit"></p><div class="scroll" id="support"></div></details></section>
 <footer><b>Research and education only.</b> These scores describe pre-segmented beats. Patient IDs are unavailable, so the results do not establish performance on new patients. Intervals resample individual beats and may be too narrow when beats are correlated. Model scores are uncalibrated. <a href="https://www.kaggle.com/datasets/shayanfazeli/heartbeat">Dataset ↗</a></footer>
-</main><script>
+</main><script src="demo.js"></script><script>
 const DATA=/*RESULTS*/null;
 const $=s=>document.getElementById(s), num=n=>n.toLocaleString("en-US"),pct=x=>(x*100).toFixed(2)+"%",sum=a=>a.reduce((x,y)=>x+y,0);
 const titles={macro_f1:"Macro F1",accuracy:"Accuracy",balanced_accuracy:"Balanced accuracy",macro_precision:"Macro precision",macro_recall:"Macro recall",specificity:"Macro specificity",weighted_f1:"Weighted F1",auc:"ROC AUC",ap:"Average precision",mcc:"MCC",kappa:"Cohen’s κ",log_loss:"Log loss",brier:"Brier score"};
@@ -56,7 +65,7 @@ const table=(heads,rows,cl="")=>'<table class="'+cl+'"><thead><tr>'+heads.map(x=
 let task="mit",chosen="Selected",normal=false;
 const display=m=>m==="Selected"?"Tuned model":m;
 function taskView(key){
- task=key;chosen="Selected";
+ task=key;chosen="Selected";if(window.liveTask)window.liveTask(key);else document.getElementById("prediction").textContent="Open the hosted dashboard to run a prediction.";
  const d=DATA[task], i=d.info;
  for(let x of ["mit","ptb"]) $(x).setAttribute("aria-pressed",x===task);
  $("subtitle").textContent=task==="mit"?"MIT-BIH · Five heartbeat categories · 187 samples per beat":"PTB · Normal and abnormal heartbeat segments · 187 samples per beat";

@@ -78,7 +78,11 @@ def fit(task):
             id=key,
             score=score,
             seconds=time.perf_counter() - start,
-            params={k: v for k, v in params.items() if v is not None},
+            params={
+                k: ("NaN" if isinstance(v, float) and np.isnan(v) else v)
+                for k, v in params.items()
+                if v is not None
+            },
         )
         trials.append(row)
         print(task, key, round(score, 5), round(row["seconds"], 1), flush=True)
@@ -87,7 +91,7 @@ def fit(task):
             joblib.dump(model, WORK / f"{task}_{family}.joblib", compress=1)
             np.save(WORK / f"{task}_{family}.npy", p)
         (REPORT / f"{task}_trials.json").write_text(
-            json.dumps(trials, indent=2, default=str)
+            json.dumps(trials, indent=2, default=str, allow_nan=False)
         )
 
 

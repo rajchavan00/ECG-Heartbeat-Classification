@@ -1,0 +1,82 @@
+{
+  "mit": {
+    "labels": [
+      "N",
+      "S",
+      "V",
+      "F",
+      "Q"
+    ],
+    "source_rows": [
+      87554,
+      21892
+    ],
+    "files": {
+      "mitbih_train.csv": "ae4c80504ad1d0be5c3f1b3c6ef02851e4d1b05d05805fce2a73374f083a700e",
+      "mitbih_test.csv": "f3fdb3fd318275e653fac082b617d8c1ef09fca619a0606dc22c863451c77333"
+    },
+    "features": 187,
+    "nonfinite": 0,
+    "overlap_removed": 0,
+    "duplicate_rows": 0,
+    "conflicting_rows": 0,
+    "train": [
+      57977,
+      1778,
+      4630,
+      513,
+      5145
+    ],
+    "train_repeats": 0,
+    "validation": [
+      14494,
+      445,
+      1158,
+      128,
+      1286
+    ],
+    "validation_repeats": 0,
+    "test": [
+      18118,
+      556,
+      1448,
+      162,
+      1608
+    ],
+    "test_repeats": 0
+  },
+  "ptb": {
+    "labels": [
+      "Normal",
+      "Abnormal"
+    ],
+    "source_rows": [
+      4046,
+      10506
+    ],
+    "files": {
+      "ptbdb_normal.csv": "033d355e76e9f65f692fa398c5b24e357d004fab328c97db5160591a2eafe48c",
+      "ptbdb_abnormal.csv": "27b4a37cd6dbcede0900cde3df02291f21e7538085d54e6b33abb91f4a5cf912"
+    },
+    "features": 187,
+    "nonfinite": 0,
+    "overlap_removed": 0,
+    "duplicate_rows": 7,
+    "conflicting_rows": 0,
+    "train": [
+      2589,
+      6719
+    ],
+    "train_repeats": 0,
+    "validation": [
+      647,
+      1681
+    ],
+    "validation_repeats": 0,
+    "test": [
+      809,
+      2100
+    ],
+    "test_repeats": 0
+  }
+}

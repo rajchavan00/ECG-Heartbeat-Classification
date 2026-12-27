@@ -1,0 +1,336 @@
+{
+  "families": {
+    "Majority": "base",
+    "Logistic regression": "lr0",
+    "Extra Trees": "et0",
+    "Random forest": "rf1",
+    "LightGBM": "lgb1",
+    "XGBoost": "xgb1",
+    "CNN": "cnn"
+  },
+  "weights": {
+    "CNN": 0.5,
+    "Extra Trees": 0.5
+  },
+  "multipliers": [
+    1.0,
+    2.5,
+    0.8,
+    1.0,
+    1.0
+  ],
+  "val_macro_f1": 0.9416854751984817,
+  "blends": [
+    {
+      "weights": {
+        "CNN": 1.0
+      },
+      "score": 0.9365458785685368
+    },
+    {
+      "weights": {
+        "CNN": 0.25,
+        "LightGBM": 0.75
+      },
+      "score": 0.9157240368683416
+    },
+    {
+      "weights": {
+        "CNN": 0.5,
+        "LightGBM": 0.5
+      },
+      "score": 0.9347824270295684
+    },
+    {
+      "weights": {
+        "CNN": 0.75,
+        "LightGBM": 0.25
+      },
+      "score": 0.9377634936616996
+    },
+    {
+      "weights": {
+        "CNN": 0.25,
+        "XGBoost": 0.75
+      },
+      "score": 0.9170527035491606
+    },
+    {
+      "weights": {
+        "CNN": 0.5,
+        "XGBoost": 0.5
+      },
+      "score": 0.9368091053789426
+    },
+    {
+      "weights": {
+        "CNN": 0.75,
+        "XGBoost": 0.25
+      },
+      "score": 0.9376867031679035
+    },
+    {
+      "weights": {
+        "CNN": 0.25,
+        "Extra Trees": 0.75
+      },
+      "score": 0.9085190464214048
+    },
+    {
+      "weights": {
+        "CNN": 0.5,
+        "Extra Trees": 0.5
+      },
+      "score": 0.9398588611541682
+    },
+    {
+      "weights": {
+        "CNN": 0.75,
+        "Extra Trees": 0.25
+      },
+      "score": 0.9381325807453965
+    },
+    {
+      "weights": {
+        "LightGBM": 0.25,
+        "XGBoost": 0.75
+      },
+      "score": 0.9061260960358319
+    },
+    {
+      "weights": {
+        "LightGBM": 0.5,
+        "XGBoost": 0.5
+      },
+      "score": 0.9094585012126517
+    },
+    {
+      "weights": {
+        "LightGBM": 0.75,
+        "XGBoost": 0.25
+      },
+      "score": 0.9098339084466829
+    },
+    {
+      "weights": {
+        "LightGBM": 0.25,
+        "Extra Trees": 0.75
+      },
+      "score": 0.8984923767354853
+    },
+    {
+      "weights": {
+        "LightGBM": 0.5,
+        "Extra Trees": 0.5
+      },
+      "score": 0.9078819889124595
+    },
+    {
+      "weights": {
+        "LightGBM": 0.75,
+        "Extra Trees": 0.25
+      },
+      "score": 0.908216699765025
+    },
+    {
+      "weights": {
+        "XGBoost": 0.25,
+        "Extra Trees": 0.75
+      },
+      "score": 0.8971032042274422
+    },
+    {
+      "weights": {
+        "XGBoost": 0.5,
+        "Extra Trees": 0.5
+      },
+      "score": 0.9030607177085482
+    },
+    {
+      "weights": {
+        "XGBoost": 0.75,
+        "Extra Trees": 0.25
+      },
+      "score": 0.9043364560567847
+    },
+    {
+      "weights": {
+        "CNN": 0.3333333333333333,
+        "LightGBM": 0.3333333333333333,
+        "XGBoost": 0.3333333333333333
+      },
+      "score": 0.9213542161623473
+    },
+    {
+      "weights": {
+        "CNN": 0.25,
+        "LightGBM": 0.25,
+        "XGBoost": 0.25,
+        "Extra Trees": 0.25
+      },
+      "score": 0.9191853919187934
+    }
+  ],
+  "adjustments": [
+    {
+      "class_index": 1,
+      "multiplier": 0.6,
+      "score": 0.9290498578385382
+    },
+    {
+      "class_index": 1,
+      "multiplier": 0.8,
+      "score": 0.936759888359181
+    },
+    {
+      "class_index": 1,
+      "multiplier": 1.25,
+      "score": 0.9407165269720128
+    },
+    {
+      "class_index": 1,
+      "multiplier": 1.5,
+      "score": 0.9409514750066374
+    },
+    {
+      "class_index": 1,
+      "multiplier": 2.0,
+      "score": 0.9400006134987372
+    },
+    {
+      "class_index": 1,
+      "multiplier": 2.5,
+      "score": 0.9412916807242777
+    },
+    {
+      "class_index": 1,
+      "multiplier": 3.0,
+      "score": 0.9409681307918643
+    },
+    {
+      "class_index": 1,
+      "multiplier": 4.0,
+      "score": 0.9394116110484433
+    },
+    {
+      "class_index": 2,
+      "multiplier": 0.6,
+      "score": 0.9382605278239888
+    },
+    {
+      "class_index": 2,
+      "multiplier": 0.8,
+      "score": 0.9416854751984817
+    },
+    {
+      "class_index": 2,
+      "multiplier": 1.25,
+      "score": 0.9406261427821161
+    },
+    {
+      "class_index": 2,
+      "multiplier": 1.5,
+      "score": 0.9409284474260151
+    },
+    {
+      "class_index": 2,
+      "multiplier": 2.0,
+      "score": 0.9406620728188335
+    },
+    {
+      "class_index": 2,
+      "multiplier": 2.5,
+      "score": 0.9376439431886551
+    },
+    {
+      "class_index": 2,
+      "multiplier": 3.0,
+      "score": 0.9368469971996884
+    },
+    {
+      "class_index": 2,
+      "multiplier": 4.0,
+      "score": 0.9355244053886521
+    },
+    {
+      "class_index": 3,
+      "multiplier": 0.6,
+      "score": 0.9296021749049771
+    },
+    {
+      "class_index": 3,
+      "multiplier": 0.8,
+      "score": 0.9378986747442613
+    },
+    {
+      "class_index": 3,
+      "multiplier": 1.25,
+      "score": 0.9411543619324867
+    },
+    {
+      "class_index": 3,
+      "multiplier": 1.5,
+      "score": 0.9403841815454832
+    },
+    {
+      "class_index": 3,
+      "multiplier": 2.0,
+      "score": 0.9377840929165048
+    },
+    {
+      "class_index": 3,
+      "multiplier": 2.5,
+      "score": 0.9369236441044505
+    },
+    {
+      "class_index": 3,
+      "multiplier": 3.0,
+      "score": 0.9356511020804833
+    },
+    {
+      "class_index": 3,
+      "multiplier": 4.0,
+      "score": 0.9292301737792071
+    },
+    {
+      "class_index": 4,
+      "multiplier": 0.6,
+      "score": 0.9409998341459348
+    },
+    {
+      "class_index": 4,
+      "multiplier": 0.8,
+      "score": 0.9415141941908866
+    },
+    {
+      "class_index": 4,
+      "multiplier": 1.25,
+      "score": 0.9416854751984817
+    },
+    {
+      "class_index": 4,
+      "multiplier": 1.5,
+      "score": 0.9415952504523787
+    },
+    {
+      "class_index": 4,
+      "multiplier": 2.0,
+      "score": 0.9414382033023256
+    },
+    {
+      "class_index": 4,
+      "multiplier": 2.5,
+      "score": 0.9411819351666655
+    },
+    {
+      "class_index": 4,
+      "multiplier": 3.0,
+      "score": 0.941099724512001
+    },
+    {
+      "class_index": 4,
+      "multiplier": 4.0,
+      "score": 0.9405451167581198
+    }
+  ]
+}

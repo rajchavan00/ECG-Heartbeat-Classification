@@ -126,6 +126,10 @@ During training, weighted cross-entropy penalises errors on rare classes more he
 
 ## Test results
 
+[MIT-BIH per-class results](reports/mit_classes.csv) · [PTB per-class results](reports/ptb_classes.csv)
+
+Pick a class with few examples and compare recall with precision. Recall measures the share of its beats recovered. Precision measures the share of predictions for that class that were correct.
+
 | Model | MIT-BIH accuracy | MIT-BIH macro F1 | PTB accuracy | PTB macro F1 |
 | --- | ---: | ---: | ---: | ---: |
 | Majority | 82.76% | 18.11% | 72.19% | 41.92% |

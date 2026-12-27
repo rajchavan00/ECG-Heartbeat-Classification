@@ -1,0 +1,13 @@
+work/
+data/
+.venv/
+*.csv.gz
+*.pt
+*.joblib
+*.npz
+*.npy
+__pycache__/
+.kaggle/
+kaggle.json
+.env
+*.log

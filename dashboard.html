@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECG benchmark · Raj Chavan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172c41;background:#f3f6fa;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap{width:min(1220px,94%);margin:auto}header{background:#10283c;color:#fafcff}nav,.flex,.brand,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:18px 0;border-bottom:1px solid #ffffff21}nav a{color:#90f4d7;text-decoration:none;font-size:14px}nav b{letter-spacing:.03em}header h1{font-size:clamp(28px,3.1vw,43px);line-height:1.15;letter-spacing:-1.4px;margin:0 0 10px}header p{color:#c3d7e3;margin:0}.hero{padding:26px 0 30px}.tabs{border-radius:10px;background:#233e52;padding:5px;gap:4px}
+button,select{cursor:pointer;font:inherit;color:inherit}button{background:transparent;border:0;border-radius:7px;font-weight:600;padding:9px 16px}.tabs button[aria-pressed=true]{background:#89efd1;color:#0e3040}.tabs button:hover{box-shadow:0 0 0 1px #77bbad inset}
+select{background:#fff;padding:8px 28px 8px 10px;border:1px solid #ccd9df;border-radius:8px;font-size:14px;max-width:100%}
+main{padding:22px 0}.row,.kpis{display:grid;gap:16px;margin-bottom:16px;grid-template-columns:1.14fr 1fr}.kpis{grid-template-columns:repeat(4,1fr)}.row>*{min-width:0}
+section,.stat{background:#fff;border:1px solid #dfe6ec;border-radius:14px;padding:21px;box-shadow:0 2px 4px #14334b04}section{margin-bottom:16px}.row section{margin-bottom:0}
+h2,h3,p{margin:0}h2{font-size:19px;letter-spacing:-.35px}h3{font-size:15px;margin:13px 0 6px}
+small,.sub,.note{font-size:13px;color:#546b80}.stat strong{display:block;font-size:clamp(24px,2.5vw,34px);letter-spacing:-1px;line-height:1.3;margin:5px 0}
+.stat:first-child{background:#e2f8f1;border-color:#b2e2d4;color:#075b4d}
+.label{font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+#controls{margin:0 0 17px}#controls label{font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;max-width:100%}.hint{background:#eaf3ff;border-radius:8px;color:#245276;padding:10px 13px;margin:12px 0 0;font-size:13px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;white-space:nowrap}td,th{padding:9px;border-bottom:1px solid #e8eef2}th{font-size:12px;color:#486074;font-weight:600}th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.scroll{overflow-x:auto;margin-top:8px}.scorebtn{text-align:left;padding:3px;color:#0a6371;font-weight:600}
+.scorebtn:hover{text-decoration:underline}.chosen{background:#eaf9f4}.bar{display:inline-block;vertical-align:middle;width:70px;height:7px;border-radius:4px;background:#dfebef;overflow:hidden;margin-right:9px}.bar i{display:block;height:100%;background:#159983}.badge{font-size:11px;font-weight:700;color:#53519b;background:#f0eeff;padding:4px 7px;border-radius:5px}
+.matrix{border-spacing:4px;border-collapse:separate;table-layout:fixed;max-width:470px;margin:auto}.matrix td,.matrix th{text-align:center;border:0;padding:6px 0}.matrix td{height:48px;border-radius:6px;font-weight:600;font-size:14px}.matrix th{font-size:13px}.matrix th:first-child{width:54px}.matrix.two th:first-child{width:75px}.matrix.two td{height:90px}
+#matrix{padding:10px 0}.legend{display:flex;align-items:center;gap:16px;font-size:12px;color:#546b80;margin:9px 0;flex-wrap:wrap}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+svg.plot{display:block;width:100%;max-height:250px}details{margin-top:12px}summary{cursor:pointer;color:#096359;font-weight:600}pre{overflow:auto;background:#f4f7fa;padding:14px;border-radius:8px;font-size:12px;white-space:pre-wrap;word-break:break-word}.note{margin-top:10px}.space{margin-top:14px}.soft{color:#50657b}
+footer{padding:4px 0 25px;color:#50657b;font-size:13px}a{color:#096c75}.brand svg{width:42px;height:25px}#mode{font-size:13px;border:1px solid #d2dfe7;padding:6px 10px}
+@media(max-width:920px){.row{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.hero{gap:20px}}
+@media(max-width:550px){.row,.kpis{gap:9px}.stat,section{padding:13px}.bar{display:none}.tabs button{padding:7px 10px;font-size:14px}td,th{padding:8px 5px}body{font-size:14px}.stat small{font-size:12px}nav{gap:5px}.brand{gap:5px}.label{font-size:10px}.hero{padding:18px 0}#controls{gap:6px}nav b{font-size:14px}.matrix td{font-size:12px}#controls label{flex-wrap:wrap}}
+</style></head>
+<body>
+<header><div class="wrap"><nav><div class="brand"><svg viewBox="0 0 46 27" aria-hidden="true"><path d="M1 14H11L15 9 20 24 25 3 30 18 34 14H45" fill="none" stroke="#89efd1" stroke-width="2.4" stroke-linejoin="round"/></svg><b>ECG Benchmark</b></div><a href="https://github.com/rajchavan00/ECG-Heartbeat-Classification">Raj Chavan · GitHub ↗</a></nav>
+<div class="flex hero"><div><h1>Heartbeat classification</h1><p id="subtitle"></p></div>
+<div class="tabs"><button id="mit">MIT-BIH · 5 classes</button><button id="ptb">PTB · 2 classes</button></div></div></div></header>
+<main>
+<div class="flex" id="controls"><label>Inspect model <select id="model"></select></label><span class="sub" id="splits"></span></div>
+<div class="kpis" id="cards" aria-live="polite"></div>
+<div class="row">
+<section><div class="flex"><h2>Model comparison</h2><select id="metric" aria-label="Compare metric"></select></div>
+<p class="sub">Ordered by validation macro F1. Select a row to inspect its test errors.</p><div id="leader" class="scroll"></div>
+<p id="recipe" class="hint"></p></section>
+<section><div class="flex"><h2>Confusion matrix</h2><button id="mode">Show row %</button></div><p class="sub">Test data · actual classes down, predicted classes across</p>
+<div id="matrix"></div><div class="legend"><span><i class="dot" style="background:#0b806d"></i>Correct</span><span><i class="dot" style="background:#ce643e"></i>Incorrect</span></div><p class="hint" id="error"></p></section>
+</div>
+<section><div class="flex"><h2>Performance by class</h2><span class="badge">TEST SPLIT</span></div><div class="scroll" id="classTable"></div><p class="note" id="definitions"></p></section>
+<div class="row"><section><div class="flex"><h2>One-vs-rest curves</h2><select id="curveType" aria-label="Curve type"><option value="pr">Precision–recall</option><option value="roc">ROC</option></select></div><div id="curves"></div><p class="note">Lines use up to 61 points for display. Scores use all observations.</p></section>
+<section><h2>CNN training history</h2><p class="sub">Validation macro F1 by epoch · independent of the model selector</p><div id="epochs"></div><p class="hint" id="epochNote"></p></section></div>
+<section><h2>Metrics and tuning record</h2><p class="sub">The test split did not determine the winning model. Lower log loss and Brier scores are better.</p><div id="extra" class="scroll"></div>
+<details><summary>Hyperparameters and validation trials</summary><div class="scroll" id="trials"></div><pre id="params"></pre></details>
+<details><summary>Blend weights and class multipliers</summary><pre id="blend"></pre></details>
+<details><summary>Data checks and evaluation limits</summary><p class="note" id="audit"></p><div class="scroll" id="support"></div></details></section>
+<footer><b>Research and education only.</b> These scores describe pre-segmented beats. Patient IDs are unavailable, so the results do not establish performance on new patients. Intervals resample individual beats and may be too narrow when beats are correlated. Model scores are uncalibrated. <a href="https://www.kaggle.com/datasets/shayanfazeli/heartbeat">Dataset ↗</a></footer>
+</main><script>
+const DATA=/*RESULTS*/null;
+const $=s=>document.getElementById(s), num=n=>n.toLocaleString("en-US"),pct=x=>(x*100).toFixed(2)+"%",sum=a=>a.reduce((x,y)=>x+y,0);
+const titles={macro_f1:"Macro F1",accuracy:"Accuracy",balanced_accuracy:"Balanced accuracy",macro_precision:"Macro precision",macro_recall:"Macro recall",specificity:"Macro specificity",weighted_f1:"Weighted F1",auc:"ROC AUC",ap:"Average precision",mcc:"MCC",kappa:"Cohen’s κ",log_loss:"Log loss",brier:"Brier score"};
+const fmt=(k,x)=>["mcc","kappa","log_loss","brier","auc","ap"].includes(k)?x.toFixed(4):pct(x);
+const colors=["#146aa5","#b64b2e","#14806b","#8b52b2","#9e7411"];
+const table=(heads,rows,cl="")=>'<table class="'+cl+'"><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+let task="mit",chosen="Selected",normal=false;
+const display=m=>m==="Selected"?"Tuned model":m;
+function taskView(key){
+ task=key;chosen="Selected";
+ const d=DATA[task], i=d.info;
+ for(let x of ["mit","ptb"]) $(x).setAttribute("aria-pressed",x===task);
+ $("subtitle").textContent=task==="mit"?"MIT-BIH · Five heartbeat categories · 187 samples per beat":"PTB · Normal and abnormal heartbeat segments · 187 samples per beat";
+ $("splits").textContent=["train","validation","test"].map(x=>num(sum(i[x]))+" "+x).join("   ·   ");
+ $("model").innerHTML=["Selected",...Object.keys(d.selection.families)].map(m=>'<option value="'+m+'">'+display(m)+'</option>').join('');
+ $("definitions").textContent=task==="mit"?"N · normal group   /   S · supraventricular ectopic   /   V · ventricular ectopic   /   F · fusion   /   Q · other or unclassifiable. AP is average precision.":"0 · Normal   /   1 · Abnormal. Each class is evaluated against the other. AP is average precision.";
+ $("support").innerHTML=table(["Split",...i.labels,"Total"],["train","validation","test"].map(x=>[x,...i[x].map(num),num(sum(i[x]))]));
+ $("audit").textContent=num(sum(i.source_rows))+" source rows. Removed "+i.duplicate_rows+" repeated waveforms, "+i.conflicting_rows+" conflicting rows and "+i.overlap_removed+" training rows overlapping the holdout. No missing or infinite values. "+(task==="mit"?"Original MIT-BIH test file preserved.":"Stratified PTB split after deduplication.")+" No patient identifiers are available.";
+ const all=[...d.trials,d.cnn];
+ $("trials").innerHTML=table(["Trial","Family","Val F1","Time (s)"],all.map(r=>[r.id+(d.selection.families[r.family]===r.id?" ✓":""),r.family,pct(r.score),r.seconds.toFixed(1)]));
+ $("params").textContent=all.map(q=>q.id+" · "+q.family+"\n"+JSON.stringify(q.params,null,2)).join("\n\n");
+ $("blend").textContent=JSON.stringify(d.selection,null,2);
+ const h=d.cnn.history;
+ $("epochs").innerHTML=plot([{points:h.map(o=>[o.epoch,o.macro_f1]),color:"#0a8875",name:"CNN"}],h.length,"Epoch","Validation macro F1",Math.max(0,Math.floor(Math.min(...h.map(o=>o.macro_f1))*10-1)/10));
+ $("epochNote").textContent="Best checkpoint at epoch "+d.cnn.params.best_epoch+" of "+h.length+" · "+pct(d.cnn.score)+" validation macro F1.";
+ render();
+}
+function plot(series,xmax,xname,yname,lo=0){
+ const xx=x=>62+408*x/xmax, yy=y=>202-178*(y-lo)/(1-lo);
+ let svg='<svg class="plot" role="img" viewBox="0 0 500 247" aria-label="'+yname+' by '+xname+'">';
+ const text=(x,y,t,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="12" fill="#536b7e">'+t+'</text>';
+ for(let n=0;n<=4;n++){
+  let y=lo+(1-lo)*n/4,x=xmax*n/4;
+  svg+='<path d="M62 '+yy(y)+'H470" stroke="#dde6ef"/>'+text(51,yy(y)+4,y.toFixed(2),"end")+text(xx(x),219,xmax===1?x.toFixed(2):x);
+ }
+ svg+=text(62,15,yname,"start")+text(265,242,xname);
+ for(const s of series){
+   const path=s.points.map(p=>xx(p[0]).toFixed(2)+","+yy(p[1]).toFixed(2)).join(" ");
+   svg+='<polyline points="'+path+'" stroke="'+s.color+'" stroke-width="2.5" fill="none" stroke-linejoin="round"><title>'+s.name+'</title></polyline>';
+   if(xmax>1)for(const [x,y] of s.points)svg+='<circle cx="'+xx(x)+'" cy="'+yy(y)+'" fill="'+s.color+'" r="3"><title>Epoch '+x+' · '+pct(y)+'</title></circle>';
+ }
+ return svg+'</svg>';
+}
+function render(){
+ const d=DATA[task],labels=d.info.labels,m=d.scores[chosen].test,t=m.metrics,sel=d.selection;
+ const val=d.scores[chosen].validation.metrics;
+ $("cards").innerHTML=[["Macro F1",pct(t.macro_f1),"95% interval "+m.interval.map(v=>(100*v).toFixed(1)).join("–")+"%"],["Accuracy",pct(t.accuracy),num(sum(m.cm.map((r,i)=>r[i])))+" correct beats"],["Balanced accuracy",pct(t.balanced_accuracy),"Mean class recall"],["ROC AUC",t.auc.toFixed(4),"Macro one-vs-rest"]].map(([k,v,s])=>'<div class="stat"><div class="label">'+k+'</div><strong>'+v+'</strong><small>'+s+'</small></div>').join('');
+ const k=$("metric").value,order=["Selected",...Object.keys(sel.families).sort((a,b)=>d.scores[b].validation.metrics.macro_f1-d.scores[a].validation.metrics.macro_f1)];
+ $("leader").innerHTML=table(["Model","Validation","Test"],order.map(n=>{
+  const r=d.scores[n],test=r.test.metrics[k];
+  const bar=["log_loss","brier","kappa","mcc"].includes(k)?"":'<span class="bar"><i style="width:'+100*test+'%"></i></span>';
+  return ['<button class="scorebtn" data-model="'+n+'">'+display(n)+'</button>',fmt(k,r.validation.metrics[k]),bar+fmt(k,test)]
+ }));
+ for(const el of document.querySelectorAll("[data-model]")){
+  el.closest('tr').classList.toggle('chosen',el.dataset.model===chosen);
+  el.onclick=()=>{$("model").value=chosen=el.dataset.model;render()};
+ }
+ $("recipe").textContent="Tuned model · "+Object.entries(sel.weights).map(([n,v])=>n+" "+(100*v).toFixed(1)+"%").join(" + ")+". Class multipliers in label order · "+sel.multipliers.join(" / ")+".";
+ let err={n:0};
+ const rows=m.cm.map((r,i)=>[labels[i],...r.map((v,j)=>{
+  const share=v/sum(r);
+  if(i!==j&&v>err.n)err={n:v,i,j};
+  const intensity=i===j?share:Math.sqrt(share);
+  const bg=i===j?"7,119,102":"193,72,37";
+  return '<div style="padding:12px 0;border-radius:7px;background:rgba('+bg+','+(.06+.94*intensity)+');color:'+(intensity>.69?"white":"#1a3045")+'" title="'+num(v)+' of '+num(sum(r))+'">'+(normal?(100*share).toFixed(1)+"%":num(v))+'</div>'
+ })]);
+ $("matrix").innerHTML=table(["↓ / →",...labels],rows,"matrix "+(labels.length===2?"two":""));
+ $("error").textContent=err.n?"Most frequent error · "+num(err.n)+" "+labels[err.i]+" beats predicted as "+labels[err.j]+" ("+pct(err.n/sum(m.cm[err.i]))+" of actual "+labels[err.i]+").":"No errors in this split.";
+ $("classTable").innerHTML=table(["Label","Support","Precision","Recall","Specificity","F1","ROC AUC","AP","FP","FN"],m.per_class.map((c,i)=>[labels[i],num(c.support),pct(c.precision),pct(c.recall),pct(c.specificity),pct(c.f1),fmt("auc",c.auc),fmt("ap",c.ap),c.fp,c.fn]));
+ $("extra").innerHTML=table(["Split",...Object.values(titles)],["validation","test"].map(s=>[s,...Object.keys(titles).map(key=>fmt(key,d.scores[chosen][s].metrics[key]))]));
+ const kind=$("curveType").value;
+ $("curves").innerHTML='<div class="legend">'+labels.map((l,i)=>'<span><i class="dot" style="background:'+colors[i]+'"></i>'+l+' '+m.per_class[i][kind==="pr"?"ap":"auc"].toFixed(3)+'</span>').join("")+'</div>'+plot(m.per_class.map((r,i)=>({name:labels[i],points:r[kind],color:colors[i]})),1,kind==="pr"?"Recall":"False positive rate",kind==="pr"?"Precision":"True positive rate");
+}
+$("metric").innerHTML=Object.entries(titles).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join("");
+$("mit").onclick=()=>taskView("mit");$("ptb").onclick=()=>taskView("ptb");
+$("model").onchange=e=>{chosen=e.target.value;render()};
+$("metric").onchange=$("curveType").onchange=render;
+$("mode").onclick=()=>{normal=!normal;$("mode").textContent=normal?"Show counts":"Show row %";render()};
+taskView(task);
+</script></body></html>

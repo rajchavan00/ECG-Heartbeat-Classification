@@ -23,6 +23,14 @@ The four practice waveforms are mathematical shapes with no clinical labels. To 
 
 **Try this in the dashboard.** Select MIT-BIH, choose **Tuned model**, and click **Show row %**. Read across the F row. The model recognised 77.78% of fusion beats despite 98.64% overall accuracy. Switch to **CNN** to see which errors changed.
 
+
+## Project brief
+
+- **Objective** — Compare models on five-class MIT-BIH and binary PTB heartbeat classification.
+- **Why it matters** — High accuracy can hide missed beats in rare classes.
+- **Approach** — Choose models with macro F1, inspect per-class errors and let readers compare predictions on the same input.
+- **End goal** — Make each prediction traceable from the waveform to the class scores in an educational demo.
+
 ## One beat from input to prediction
 
 A training CSV row contains 187 measurements followed by the correct label. Each row includes any padding supplied with the dataset. Only the 187 measurements go into the model during prediction. The model produces a score for each label in a fixed order.
